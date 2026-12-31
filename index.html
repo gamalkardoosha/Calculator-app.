@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آلة حاسبة</title>
+<style>
+body{background:#111;color:#fff;font-family:sans-serif;display:flex;justify-content:center;padding:20px}
+.box{background:#222;padding:20px;border-radius:20px;width:300px}
+#res{background:#000;padding:15px;font-size:28px;text-align:left;border-radius:10px;min-height:40px;margin-bottom:15px;direction:ltr}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+button{padding:18px;font-size:20px;border:none;border-radius:12px;background:#333;color:#fff}
+button.op{background:orange}
+button.eq{background:green}
+button.clr{background:red}
+</style>
+</head>
+<body>
+<div class="box">
+<h2 style="text-align:center">آلة حاسبة 🔥</h2>
+<div id="res">0</div>
+<div class="grid">
+<button onclick="add('7')">7</button><button onclick="add('8')">8</button><button onclick="add('9')">9</button><button class="op" onclick="add('/')">÷</button>
+<button onclick="add('4')">4</button><button onclick="add('5')">5</button><button onclick="add('6')">6</button><button class="op" onclick="add('*')">×</button>
+<button onclick="add('1')">1</button><button onclick="add('2')">2</button><button onclick="add('3')">3</button><button class="op" onclick="add('-')">-</button>
+<button onclick="add('0')">0</button><button onclick="add('.')">.</button><button class="clr" onclick="clr()">C</button><button class="op" onclick="add('+')">+</button>
+</div>
+<button class="eq" style="width:100%;margin-top:10px" onclick="calc()">= الناتج</button>
+</div>
+<script>
+let r=document.getElementById('res');
+function add(v){ if(r.innerText=='0') r.innerText=v; else r.innerText+=v; }
+function clr(){ r.innerText='0'; }
+function calc(){ try{ r.innerText=eval(r.innerText); }catch(e){ r.innerText='غلط!'; } }
+</script>
+</body>
+</html>
